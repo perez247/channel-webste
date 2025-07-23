@@ -1,0 +1,26 @@
+@import "tailwindcss";
+/* You can add global styles to this file, and also import other style files */
+/* Applying the custom font */
+body {
+  font-family: "Poppins", sans-serif;
+}
+/* Defining custom theme colors for easier use */
+:root {
+  --brand-green: #7c2469; /* A calm, trustworthy green */
+  --brand-purple: #09a974; /* A gentle, modern purple */
+}
+.bg-brand-green {
+  background-color: var(--brand-green);
+}
+.text-brand-green {
+  color: var(--brand-green);
+}
+.hover\:bg-brand-green-dark:hover {
+  background-color: #3b7a3b;
+}
+.text-brand-purple {
+  color: var(--brand-purple);
+}
+.border-brand-purple {
+  border-color: var(--brand-purple);
+}

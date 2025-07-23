@@ -1,0 +1,6 @@
+{
+  "apiEndpoint": "http://13.40.4.200:1001/api",
+  "production": false,
+  "useMock": false,
+  "mockLocation": "./assets/mock"
+}

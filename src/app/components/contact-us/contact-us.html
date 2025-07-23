@@ -1,0 +1,125 @@
+<section id="contact" class="py-20 bg-white">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold mb-3">Get In Touch</h2>
+      <p class="max-w-2xl mx-auto text-gray-600">
+        We're here to help. Contact us to schedule an appointment or to ask any
+        questions you may have.
+      </p>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-12">
+      <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+        <h3 class="text-2xl font-bold mb-6">Send Us a Message</h3>
+        <form action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
+          <div class="mb-4">
+            <label for="name" class="block text-gray-700 font-medium mb-2"
+              >Full Name</label
+            >
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-purple"
+            />
+          </div>
+          <div class="mb-4">
+            <label for="email" class="block text-gray-700 font-medium mb-2"
+              >Email Address</label
+            >
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-purple"
+            />
+          </div>
+          <div class="mb-4">
+            <label for="message" class="block text-gray-700 font-medium mb-2"
+              >Message</label
+            >
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              required
+              class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-purple"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-brand-green text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-brand-green-dark transition-all duration-300"
+          >
+            Send Message
+          </button>
+        </form>
+      </div>
+
+      <div>
+        <div class="mb-8">
+          <h3 class="text-2xl font-bold mb-4">Clinic Information</h3>
+          <div class="space-y-4 text-gray-600">
+            <p class="flex items-center">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 mr-3 text-brand-green"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              10 Hospital road, Bonny island, Rivers State.
+            </p>
+            <p class="flex items-center">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 mr-3 text-brand-green"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"
+                />
+              </svg>
+              +234 7067434036
+            </p>
+            <div class="flex items-center">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 mr-3 text-brand-green"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  d="M2.003 5.884L10 2.006l7.997 3.878A2 2 0 0118 7.618v4.764a2 2 0 01-1.003 1.756l-7.997 3.878A2 2 0 0110 17.998v.001a2 2 0 01-1.003-1.756l-7.997-3.878A2 2 0 012 12.382V7.618a2 2 0 01.003-1.734zM10 4.145L4 7.031v4.938l6 2.91 6-2.91V7.031L10 4.145z"
+                />
+              </svg>
+              <div class="flex flex-col">
+                <p>{{ hello }}</p>
+                <p>{{ hmo }}</p>
+                <p>{{ old }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="h-[20rem] rounded-lg overflow-hidden shadow-md">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d591.3113010314181!2d7.166518328613258!3d4.43859198310148!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sng!4v1753267823139!5m2!1sen!2sng"
+            width="600"
+            height="450"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
