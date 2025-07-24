@@ -10,9 +10,9 @@
     <div class="grid lg:grid-cols-2 gap-12">
       <div class="bg-gray-50 p-8 rounded-lg shadow-md">
         <h3 class="text-2xl font-bold mb-6">Send Us a Message</h3>
-        <form action="https://api.web3forms.com/submit" method="POST">
+        <form [formGroup]="contactForm() || {}">
           <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
-          <div class="mb-4">
+          <div class="mb-4 relative">
             <label for="name" class="block text-gray-700 font-medium mb-2"
               >Full Name</label
             >
@@ -20,11 +20,22 @@
               type="text"
               id="name"
               name="name"
+              maxlength="50"
               required
+              formControlName="name"
               class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-purple"
             />
+            <div class="flex gap-3">
+              @if (contactForm().get('name')?.touched &&
+              contactForm().get('name')?.dirty) { @if
+              (contactForm().get('name')?.hasError('required')) {
+              <span class="text-red-500">Name is required</span>
+              } @if (contactForm().get('name')?.hasError('minlength')) {
+              <span class="text-red-500">Minimum of 3 characters</span>
+              } }
+            </div>
           </div>
-          <div class="mb-4">
+          <div class="mb-4 relative">
             <label for="email" class="block text-gray-700 font-medium mb-2"
               >Email Address</label
             >
@@ -32,27 +43,56 @@
               type="email"
               id="email"
               name="email"
+              maxlength="50"
               required
-              class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-purple"
+              formControlName="email"
+              class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-purple block"
             />
+            <div class="flex gap-3">
+              @if (contactForm().get('email')?.touched &&
+              contactForm().get('email')?.dirty) { @if
+              (contactForm().get('email')?.hasError('required')) {
+              <span class="text-red-500">Email is required</span>
+              } @if (contactForm().get('email')?.hasError('email')) {
+              <span class="text-red-500">Email is invalid</span>
+              } }
+            </div>
           </div>
-          <div class="mb-4">
-            <label for="message" class="block text-gray-700 font-medium mb-2"
-              >Message</label
-            >
+          <div class="mb-4 relative">
+            <div class="w-full flex justify-between">
+              <label for="message" class="block text-gray-700 font-medium mb-2"
+                >Message</label
+              >
+              @if (contactForm().get('message')?.value) {
+              <p>{{ contactForm().get("message")?.value.length || 0 }}/500</p>
+              }
+            </div>
             <textarea
               id="message"
               name="message"
               rows="5"
               required
+              maxlength="500"
+              formControlName="message"
               class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-purple"
             ></textarea>
+            <div class="flex gap-3">
+              @if (contactForm().get('message')?.touched &&
+              contactForm().get('message')?.dirty) { @if
+              (contactForm().get('message')?.hasError('required')) {
+              <span class="text-red-500">Message is required</span>
+              } @if (contactForm().get('message')?.hasError('minlength')) {
+              <span class="text-red-500">Minimum of 10 characters</span>
+              } }
+            </div>
           </div>
           <button
+            (click)="onSubmit()"
+            [disabled]="contactForm().invalid || submitted"
             type="submit"
             class="w-full bg-brand-green text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-brand-green-dark transition-all duration-300"
           >
-            Send Message
+            @if (submitted) { Sending... } @else { Send Message }
           </button>
         </form>
       </div>
