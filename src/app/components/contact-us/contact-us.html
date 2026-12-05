@@ -26,13 +26,17 @@
               class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-purple"
             />
             <div class="flex gap-3">
-              @if (contactForm().get('name')?.touched &&
-              contactForm().get('name')?.dirty) { @if
-              (contactForm().get('name')?.hasError('required')) {
-              <span class="text-red-500">Name is required</span>
-              } @if (contactForm().get('name')?.hasError('minlength')) {
-              <span class="text-red-500">Minimum of 3 characters</span>
-              } }
+              @if (
+                contactForm().get("name")?.touched &&
+                contactForm().get("name")?.dirty
+              ) {
+                @if (contactForm().get("name")?.hasError("required")) {
+                  <span class="text-red-500">Name is required</span>
+                }
+                @if (contactForm().get("name")?.hasError("minlength")) {
+                  <span class="text-red-500">Minimum of 3 characters</span>
+                }
+              }
             </div>
           </div>
           <div class="mb-4 relative">
@@ -49,13 +53,17 @@
               class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-purple block"
             />
             <div class="flex gap-3">
-              @if (contactForm().get('email')?.touched &&
-              contactForm().get('email')?.dirty) { @if
-              (contactForm().get('email')?.hasError('required')) {
-              <span class="text-red-500">Email is required</span>
-              } @if (contactForm().get('email')?.hasError('email')) {
-              <span class="text-red-500">Email is invalid</span>
-              } }
+              @if (
+                contactForm().get("email")?.touched &&
+                contactForm().get("email")?.dirty
+              ) {
+                @if (contactForm().get("email")?.hasError("required")) {
+                  <span class="text-red-500">Email is required</span>
+                }
+                @if (contactForm().get("email")?.hasError("email")) {
+                  <span class="text-red-500">Email is invalid</span>
+                }
+              }
             </div>
           </div>
           <div class="mb-4 relative">
@@ -63,8 +71,8 @@
               <label for="message" class="block text-gray-700 font-medium mb-2"
                 >Message</label
               >
-              @if (contactForm().get('message')?.value) {
-              <p>{{ contactForm().get("message")?.value.length || 0 }}/500</p>
+              @if (contactForm().get("message")?.value) {
+                <p>{{ contactForm().get("message")?.value.length || 0 }}/500</p>
               }
             </div>
             <textarea
@@ -77,13 +85,17 @@
               class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-purple"
             ></textarea>
             <div class="flex gap-3">
-              @if (contactForm().get('message')?.touched &&
-              contactForm().get('message')?.dirty) { @if
-              (contactForm().get('message')?.hasError('required')) {
-              <span class="text-red-500">Message is required</span>
-              } @if (contactForm().get('message')?.hasError('minlength')) {
-              <span class="text-red-500">Minimum of 10 characters</span>
-              } }
+              @if (
+                contactForm().get("message")?.touched &&
+                contactForm().get("message")?.dirty
+              ) {
+                @if (contactForm().get("message")?.hasError("required")) {
+                  <span class="text-red-500">Message is required</span>
+                }
+                @if (contactForm().get("message")?.hasError("minlength")) {
+                  <span class="text-red-500">Minimum of 10 characters</span>
+                }
+              }
             </div>
           </div>
           <button
@@ -92,7 +104,11 @@
             type="submit"
             class="w-full bg-brand-green text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-brand-green-dark transition-all duration-300"
           >
-            @if (submitted) { Sending... } @else { Send Message }
+            @if (submitted) {
+              Sending...
+            } @else {
+              Send Message
+            }
           </button>
         </form>
       </div>
@@ -141,8 +157,8 @@
                 />
               </svg>
               <div class="flex flex-col">
-                <p>{{ hello }}</p>
-                <p>{{ hmo }}</p>
+                <!-- <p>{{ hello }}</p>
+                <p>{{ hmo }}</p> -->
                 <p>{{ old }}</p>
               </div>
             </div>
